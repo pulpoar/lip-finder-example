@@ -107,6 +107,24 @@ pulpoar.onPathChange((payload) => {
 | `onPathChange`     | { path: string, referer: string }                                                                | Callback function triggered when the page/path changes within the plugin. |
 | `onAddToCart`      | Product                                                                                               | Callback function triggered when the Add to Cart button is clicked. |
 | `onGoToProduct`    | Product                                                                                               | Callback function triggered when navigating to a product page.      |
+| `onTryOn`          | Product                                                                                               | Callback function triggered when the Try On button for a product is clicked.             |
 | `onGdprApprove`    | undefined                                                                               | Callback function triggered when the GDPR checkbox is selected and consent given.      |
 | `onTakePhotoAgain` | undefined                                                                                         | Callback function triggered when the Take Again button is clicked.  |
 | `onUsePhoto`       | undefined                                                                                         | Callback function triggered when the Use Photo button is clicked.   |
+
+### Actions
+
+Actions allow you to control and manipulate the plugin's behavior programmatically. While events inform you about what's happening in the plugin, actions let you send commands to control the app.
+
+```js
+// Update product availability status and pricing. Only include products that need updates
+pulpoar.updateProducts([
+    { id: 123, available: true, price: 29.99 },
+    { id: 456, available: false },
+    { id: 789, available: true, price: 15.50 }
+]);
+```
+
+| Action            | Parameters                                                                                        | Description                                                         |
+|-------------------|---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
+| `updateProducts`  | Array of `{ id: number, available: boolean, price?: number }`                                    | Updates the availability status and pricing of specific products. Only include products that need updates. |
