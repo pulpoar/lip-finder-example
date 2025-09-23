@@ -1,6 +1,6 @@
 # PulpoAR LipFinder Demo
 
-This is a demo showcasing PulpoAR's virtual try-on technology with iframe integration. The iframe URL will be replaced with the LipFinder demo once it's available, for now it uses the VTO demo because they have the same integration method and similar events. The only change required for LipFinder integration will be replacing the iframe `src` URL.
+This is a demo showcasing PulpoAR's LipFinder technology with iframe integration.
 
 ## Running the Demo
 
@@ -22,14 +22,14 @@ npx http-server
 ## Demo Pages
 
 - **Main Demo Selection** (`index.html`): Choose between different demo types
-- **Landing Page Demo** (`landing-page.html`): Mobile-sized iframe modal with VTO integration
+- **Landing Page Demo** (`landing-page.html`): Mobile-sized iframe modal with LipFinder integration
 
 ## Features
 
 ### Landing Page Demo
 - **Toggle functionality**: Open and close the modal with X button and "Open Landing Page" button
 - **Event logging**: Captures and displays SDK events
-- **Virtual try-on**: Full makeup VTO experience through Pulpo's plugin interface
+- **LipFinder**: Full lip color try-on experience through Pulpo's plugin interface
 
 ## Technical Details
 
@@ -59,7 +59,7 @@ Add the following code to your HTML:
   </head>
   <body>
     <iframe
-      src="https://plugin.pulpoar.com/vto/makeup"
+      src="https://lip-finder.pulpoar.com"
       allow="camera *;"
     >
     </iframe>
@@ -77,7 +77,7 @@ Add the following code to your HTML:
 
 ### iframe Setup
 - **Permissions**: Camera access required with `allow="camera *;"`
-- **URL**: Uses `https://plugin.pulpoar.com/vto/makeup` for makeup VTO
+- **URL**: Uses `https://lip-finder.pulpoar.com` for LipFinder
 
 ### Working With SDK
 The SDK is a JavaScript library that allows you to communicate with PulpoAR plugins running in an iframe.
