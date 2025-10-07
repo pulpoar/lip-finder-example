@@ -22,21 +22,36 @@ npx http-server
 ## Demo Pages
 
 - **Main Demo Selection** (`index.html`): Choose between different demo types
-- **Landing Page Demo** (`landing-page.html`): Mobile-sized iframe modal with LipFinder integration
+- **Landing Page Demo** (`landing-page.html`): Example implementation showing recommended iframe integration
 
 ## Features
 
 ### Landing Page Demo
-- **Toggle functionality**: Open and close the modal with X button and "Open Landing Page" button
-- **Event logging**: Captures and displays SDK events
-- **LipFinder**: Full lip color try-on experience through Pulpo's plugin interface
+
+This demo shows a **recommended approach** for integrating LipFinder:
+
+**How the iframe app works:**
+- The LipFinder app inside the iframe is fully responsive
+- **Desktop (≥576px)**: Works best at **375px × 623px** (mobile viewport simulation)
+- **Mobile (<576px)**: Adapts to full screen automatically
+
+**Integration flexibility:**
+- You can integrate it as **full screen** on any device
+- Or wrap it in a **modal** (as shown in this demo) for a focused experience
+- The app adapts to its container size - you choose how to present it
+
+**Demo implementation:**
+- Modal wrapper with open/close functionality
+- Responsive modal: centered (375×623px) on desktop, full screen on mobile
+- Real-time event logging (onReady, onError, onPathChange, onAddToCart)
+- Camera permissions configured
 
 ## Technical Details
 
 - **Static HTML/CSS/JS**: No build process required
-- **Iframe integration**: Uses Pulpo's plugin URL
-- **Event handling**: Implements Pulpo's plugin SDK for event capture
-- **Cross-origin support**: Configured for proper iframe communication
+- **Iframe integration**: Uses Pulpo's plugin URL with `allow="camera *;"`
+- **Event handling**: Implements Pulpo's plugin SDK (`@pulpoar/plugin-sdk`)
+- **Flexible layout**: The iframe content is responsive - container styling is up to you
 
 # PulpoAR Plugin Integration Guide
 
@@ -102,15 +117,14 @@ pulpoar.onPathChange((payload) => {
 
 | Event              | Payload                                                                                           | Description                                                         |
 |--------------------|---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
-| `onError`          | Error                                                                                             | Callback function triggered when an error occurs.                   |
 | `onReady`          | undefined	                                                                                     | Callback function triggered when the PulpoAR plugin is ready.       |
+| `onError`          | Error                                                                                             | Callback function triggered when an error occurs.                   |
 | `onPathChange`     | { path: string, referer: string }                                                                | Callback function triggered when the page/path changes within the plugin. |
 | `onAddToCart`      | Product                                                                                               | Callback function triggered when the Add to Cart button is clicked. |
 | `onGoToProduct`    | Product                                                                                               | Callback function triggered when navigating to a product page.      |
-| `onTryOn`          | Product                                                                                               | Callback function triggered when the Try On button for a product is clicked.             |
+| `onTryOn`          | Product                                                                                               | Callback function triggered when the Try On button for a product is clicked. |
 | `onGdprApprove`    | undefined                                                                               | Callback function triggered when the GDPR checkbox is selected and consent given.      |
-| `onTakePhotoAgain` | undefined                                                                                         | Callback function triggered when the Take Again button is clicked.  |
-| `onUsePhoto`       | undefined                                                                                         | Callback function triggered when the Use Photo button is clicked.   |
+| `onTakePhoto`      | undefined                                                                                         | Callback function triggered when a photo is taken.  |
 
 ### Actions
 
