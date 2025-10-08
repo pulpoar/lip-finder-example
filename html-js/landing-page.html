@@ -5,355 +5,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PulpoAR LipFinder Landing Page Demo</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: #f5f7fa;
-            color: #333;
-        }
-
-        .test-page-heading {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 30px;
-            font-weight: 600;
-            font-size: 28px;
-        }
-
-        /* --- Modal Styles (Mobile First Bottom Sheet) --- */
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease-in-out;
-            display: flex;
-            align-items: flex-end;
-        }
-
-        .modal-overlay.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        /* Mobile Bottom Sheet (default) */
-        .modal-content {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            background: white;
-            border-radius: 20px 20px 0 0;
-            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
-            transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            touch-action: none;
-        }
-        
-        .modal-overlay.open .modal-content {
-            transform: translateY(0);
-        }
-
-        .close-bar {
-            width: 100%;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            position: relative;
-            flex-shrink: 0;
-            background: white;
-            border-bottom: 1px solid #f0f0f0;
-            padding: 0 16px;
-        }
-        
-        iframe {
-            border: none;
-            width: 100%;
-            flex-grow: 1;
-            display: block;
-            background: white;
-        }
-
-        .close-button {
-            background: #f3f4f6;
-            border: none;
-            color: #6b7280;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            transition: all 0.2s;
-        }
-
-        .close-button:hover {
-            background: #e5e7eb;
-            color: #374151;
-        }
-
-        .close-button:active {
-            transform: scale(0.95);
-        }
-
-        /* Desktop/Tablet overrides */
-        @media (min-width: 769px) {
-            .modal-overlay {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                padding: 20px;
-            }
-
-            .modal-content {
-                position: relative;
-                width: 375px;
-                height: auto;
-                border-radius: 0;
-                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-                transform: scale(0.9) translateY(30px);
-                transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s;
-                opacity: 0;
-            }
-
-            .modal-overlay.open .modal-content {
-                transform: scale(1) translateY(0);
-                opacity: 1;
-            }
-
-            iframe {
-                width: 375px;
-                height: 623px;
-                flex-grow: 0;
-                border-radius: 0;
-            }
-
-            .close-bar {
-                width: 375px;
-                height: 44px;
-                border-radius: 0;
-            }
-        }
-
-        .open-modal-area {
-            text-align: center;
-            margin: 50px auto;
-            max-width: 650px;
-        }
-
-        .open-modal-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px 40px;
-            background: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 600;
-            transition: all 0.3s;
-            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
-            border: none;
-            cursor: pointer;
-            gap: 12px;
-        }
-
-        .open-modal-button:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
-        }
-
-        .description {
-            margin-bottom: 30px;
-            font-size: 16px;
-            color: #666;
-            line-height: 1.6;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            margin: 20px;
-            padding: 10px 20px;
-            background: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: background 0.2s;
-            gap: 8px;
-        }
-
-        .back-link:hover {
-            background: #2980b9;
-        }
-
-        .event-log {
-            margin: 30px auto;
-            padding: 24px;
-            border-radius: 12px;
-            background: white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            max-width: 800px;
-            max-height: 400px;
-            overflow-y: auto;
-        }
-
-        .event-log-heading {
-            margin: 0 0 16px 0;
-            color: #2c3e50;
-            font-size: 18px;
-            font-weight: 600;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .event-entry {
-            margin: 10px 0;
-            padding: 12px;
-            background: #f8f9fa;
-            border-radius: 6px;
-            font-family: 'Monaco', 'Consolas', monospace;
-            font-size: 13px;
-            color: #34495e;
-            white-space: pre-wrap;
-            border-left: 3px solid #3498db;
-        }
-    </style>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/landing-page.css">
 </head>
 
 <body>
-    <a href="/html-js/index.html" class="back-link">← Back to Demo Selection</a>
+    <!-- Navigation -->
+    <a href="/html-js/index.html" class="back-link">
+        ← Back to Demo Selection
+    </a>
 
+    <!-- Main Content -->
     <div class="open-modal-area">
         <h1 class="test-page-heading">PulpoAR LipFinder Landing Page Demo</h1>
+        
         <p class="description">
             Click the button below to open the interactive demo in a mobile-sized modal window.
         </p>
-        <button class="open-modal-button" onclick="openModal()">
+        
+        <button id="open-modal-btn" class="open-modal-button">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M15 3H21V9M9 21H3V15M21 3L13.5 10.5M3 21L10.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 3H21V9M9 21H3V15M21 3L13.5 10.5M3 21L10.5 13.5" 
+                      stroke="currentColor" 
+                      stroke-width="2" 
+                      stroke-linecap="round" 
+                      stroke-linejoin="round"/>
             </svg>
             Open Landing Page
         </button>
-        </div>
+    </div>
 
-    <div class="modal-overlay">
+    <!-- LipFinder Modal -->
+    <div id="lipfinder-modal" class="modal-overlay">
         <div class="modal-content">
             <div class="close-bar">
-                <button class="close-button" onclick="closeModal()">
+                <button id="close-modal-btn" class="close-button" aria-label="Close modal">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17 7L7 17M7 7L17 17" stroke="#525252" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 7L7 17M7 7L17 17" 
+                              stroke="#525252" 
+                              stroke-width="2" 
+                              stroke-linecap="round" 
+                              stroke-linejoin="round"/>
                     </svg>
                 </button>
             </div>
-            <iframe
-                src="https://lip-finder.pulpoar.com"
-                allow="camera *;"
-            ></iframe>
+            <iframe id="lipfinder-iframe" allow="camera *;" title="LipFinder Application"></iframe>
         </div>
     </div>
 
+    <!-- Event Log -->
     <div class="event-log">
         <h3 class="event-log-heading">Event Log</h3>
         <div id="event-log"></div>
     </div>
 
+    <!-- PulpoAR SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@pulpoar/plugin-sdk@latest/dist/index.iife.js"></script>
-    <script>
-        const eventLog = document.getElementById('event-log');
-
-        function logEvent(eventName, payload) {
-            const entry = document.createElement('div');
-            entry.className = 'event-entry';
-            const time = new Date().toLocaleTimeString();
-            const formattedPayload = JSON.stringify(payload, null, 2);
-            entry.textContent = `${time} - ${eventName}:\n${formattedPayload}`;
-            eventLog.insertBefore(entry, eventLog.firstChild);
-            if (eventLog.children.length > 50) {
-                eventLog.removeChild(eventLog.lastChild);
-            }
-        }
-
-        pulpoar.onReady((payload) => {
-            console.log('onReady:', payload);
-            logEvent('onReady', payload);
-        });
-
-        pulpoar.onError((payload) => {
-            console.log('onError:', payload);
-            logEvent('onError', payload);
-        });
-
-        pulpoar.onPathChange((payload) => {
-            console.log('onPathChange:', payload);
-            logEvent('onPathChange', payload);
-        });
-
-        pulpoar.onAddToCart((payload) => {
-            console.log('onAddToCart:', payload);
-            logEvent('onAddToCart', payload);
-        });
-
-        pulpoar.onGdprApprove((payload) => {
-            console.log('onGdprApprove:', payload);
-            logEvent('onGdprApprove', payload);
-        });
-
-        pulpoar.onTakePhoto((payload) => {
-            console.log('onTakePhoto:', payload);
-            logEvent('onTakePhoto', payload);
-        });
-
-        pulpoar.onGoToProduct((payload) => {
-            console.log('onGoToProduct:', payload);
-            logEvent('onGoToProduct', payload);
-        });
-
-        pulpoar.onTryOn((payload) => {
-            console.log('onTryOn:', payload);
-            logEvent('onTryOn', payload);
-        });
-
-
-        function openModal() {
-            const modal = document.querySelector('.modal-overlay');
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden'; // Prevent background scroll
-        }
-
-        function closeModal() {
-            const modal = document.querySelector('.modal-overlay');
-            modal.classList.remove('open');
-            document.body.style.overflow = ''; // Restore scroll
-        }
-
-        // Close modal when clicking outside the modal content
-        document.querySelector('.modal-overlay').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-    </script>
+    
+    <!-- Application Logic -->
+    <script src="scripts/landing-page.js"></script>
 </body>
+
 </html>
+
