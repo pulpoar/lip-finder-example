@@ -4,27 +4,23 @@
  */
 
 // Constants
-const LIPFINDER_URL = 'https://lip-finder-feat-add-events-and-action-w2zrfgj5kq-ey.a.run.app/';
+const LIPFINDER_URL = 'https://lip-finder.pulpoar.com';
 const MAX_LOG_ENTRIES = 50;
 const TEST_DELAY = 1000;
 
 // Fake test products (array format - add more items if needed)
-const FAKE_UNAVAILABLE_PRODUCTS = [
+const FAKE_PRODUCT_UPDATES = [
     {
         id: '5c0408e2-bb22-483e-86c6-aec6882f903d',
         name: 'Test Product - Out of Stock',
         available: false
-    }
-    // Add more unavailable products here...
-];
-
-const FAKE_NON_VTO_PRODUCTS = [
+    },
     {
         id: '9dfcf99a-511f-4409-9bdc-1f1c4fe774f1',
         name: 'Test Product - No Virtual Try-On',
         vtoAvailable: false
     }
-    // Add more non-VTO products here...
+    // Add more product updates here...
 ];
 
 class LipFinderModal {
@@ -163,20 +159,13 @@ class LipFinderModal {
      * Test product availability actions
      */
     testAvailabilityActions() {
-        console.log('🧪 Testing availability actions...');
+        console.log('🧪 Testing product updates...');
         
-        // Test: Mark products as unavailable
-        pulpoar.updateProducts(FAKE_UNAVAILABLE_PRODUCTS);
+        // Test: Update products (availability, VTO, price)
+        pulpoar.updateProducts(FAKE_PRODUCT_UPDATES);
         this.logEvent('ACTION: updateProducts', { 
             status: 'called',
-            products: FAKE_UNAVAILABLE_PRODUCTS
-        });
-        
-        // Test: Mark products as non-VTO
-        pulpoar.updateVtoAvailability(FAKE_NON_VTO_PRODUCTS);
-        this.logEvent('ACTION: updateVtoAvailability', { 
-            status: 'called',
-            products: FAKE_NON_VTO_PRODUCTS
+            products: FAKE_PRODUCT_UPDATES
         });
     }
     

@@ -131,15 +131,11 @@ pulpoar.onPathChange((payload) => {
 Actions allow you to control and manipulate the plugin's behavior programmatically. While events inform you about what's happening in the plugin, actions let you send commands to control the app.
 
 ```js
-// Update product availability and pricing. Only include products that need updates.
+// Update product availability, pricing, and VTO availability. Only include products that need updates.
 pulpoar.updateProducts([
     { id: 'abc-123', available: true, price: 29.99 },
     { id: 'def-456', available: false },
-]);
-
-// Hide the "Try On" button for a specific product.
-pulpoar.updateVtoAvailability([
-    { id: 'ghi-789', vtoAvailable: false }
+    { id: 'ghi-789', vtoAvailable: false },
 ]);
 
 // Change the display language.
@@ -148,8 +144,7 @@ pulpoar.changeLanguage('tr');
 
 | Action                  | Parameters                                                              | Description                                                                                                |
 | ----------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `updateProducts`        | Array of `{ id: string, available: boolean, price?: number }`           | Updates the availability status and pricing of specific products. Only include products that need updates.   |
-| `updateVtoAvailability` | Array of `{ id: string, vtoAvailable: boolean }`                        | Hides the "Try On" button for specific products by marking them as not VTO available.                      |
+| `updateProducts`        | Array of `{ id: string, available?: boolean, price?: number, vtoAvailable?: boolean }`           | Updates product properties: availability status, pricing, and VTO availability. Only include products that need updates.   |
 | `changeLanguage`        | Language code as a `string` (e.g., "en", "tr")                          | Changes the UI language of the experience dynamically.                                                     |
 
 ### Localization (Language Support)
