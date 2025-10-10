@@ -1,0 +1,299 @@
+/**
+ * PulpoAR LipFinder Landing Page Styles
+ * Modern, maintainable CSS with clear organization
+ */
+
+/* ============================================
+   CSS Custom Properties (Variables)
+   ============================================ */
+:root {
+    /* Colors */
+    --color-background: #f5f7fa;
+    --color-text-primary: #2c3e50;
+    --color-text-secondary: #666;
+    --color-text-muted: #6b7280;
+    --color-primary: #3498db;
+    --color-primary-hover: #2980b9;
+    --color-border: #f0f0f0;
+    --color-surface: #ffffff;
+    --color-surface-secondary: #f8f9fa;
+    --color-shadow: rgba(0, 0, 0, 0.5);
+    
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 20px;
+    --spacing-xl: 24px;
+    --spacing-2xl: 30px;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-circle: 50%;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+    
+    /* Z-Index */
+    --z-modal: 1000;
+    
+    /* Modal Sizes */
+    --modal-width-desktop: 375px;
+    --modal-height-desktop: 623px;
+    --close-bar-height: 44px;
+}
+
+/* ============================================
+   Base Resets
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    padding: var(--spacing-lg);
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+.test-page-heading {
+    text-align: center;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-2xl);
+    font-weight: 600;
+    font-size: 28px;
+}
+
+.description {
+    margin-bottom: var(--spacing-2xl);
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* ============================================
+   Navigation
+   ============================================ */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin: var(--spacing-lg);
+    padding: 10px var(--spacing-lg);
+    background: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+}
+
+.back-link:hover {
+    background: var(--color-primary-hover);
+}
+
+/* ============================================
+   Main Content Area
+   ============================================ */
+.open-modal-area {
+    text-align: center;
+    margin: 50px auto;
+    max-width: 650px;
+}
+
+.open-modal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg) 40px;
+    background: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.open-modal-button:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+/* ============================================
+   Modal System (Mobile-First)
+   ============================================ */
+
+/* Overlay */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-shadow);
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Modal Content (Bottom Sheet on Mobile) */
+.modal-content {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(100%);
+    transition: transform var(--transition-slow);
+}
+
+.modal-overlay.open .modal-content {
+    transform: translateY(0);
+}
+
+/* Close Bar */
+.close-bar {
+    width: 100%;
+    height: var(--close-bar-height);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 var(--spacing-md);
+}
+
+.close-button {
+    background: #f3f4f6;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-circle);
+    transition: all var(--transition-fast);
+}
+
+.close-button:hover {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.close-button:active {
+    transform: scale(0.95);
+}
+
+/* Iframe */
+iframe {
+    border: none;
+    width: 100%;
+    flex-grow: 1;
+    display: block;
+    background: var(--color-surface);
+}
+
+/* ============================================
+   Desktop/Tablet Responsive
+   ============================================ */
+@media (min-width: 769px) {
+    .modal-overlay {
+        justify-content: center;
+        align-items: center;
+        padding: var(--spacing-lg);
+    }
+
+    .modal-content {
+        width: var(--modal-width-desktop);
+        height: auto;
+        border-radius: 0;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transform: scale(0.9) translateY(30px);
+        transition: transform var(--transition-slow), opacity var(--transition-normal);
+        opacity: 0;
+    }
+
+    .modal-overlay.open .modal-content {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+
+    .close-bar {
+        width: var(--modal-width-desktop);
+        height: var(--close-bar-height);
+        border-radius: 0;
+    }
+
+    iframe {
+        width: var(--modal-width-desktop);
+        height: var(--modal-height-desktop);
+        flex-grow: 0;
+        border-radius: 0;
+    }
+}
+
+/* ============================================
+   Event Log
+   ============================================ */
+.event-log {
+    margin: var(--spacing-2xl) auto;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    max-width: 800px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.event-log-heading {
+    margin: 0 0 var(--spacing-md) 0;
+    color: var(--color-text-primary);
+    font-size: 18px;
+    font-weight: 600;
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid #eee;
+}
+
+.event-entry {
+    margin: 10px 0;
+    padding: var(--spacing-sm);
+    background: var(--color-surface-secondary);
+    border-radius: var(--radius-sm);
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    color: #34495e;
+    white-space: pre-wrap;
+    border-left: 3px solid var(--color-primary);
+}
+
