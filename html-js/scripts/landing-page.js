@@ -4,7 +4,7 @@
  */
 
 // Constants
-const LIPFINDER_URL = 'https://lip-finder.pulpoar.com';
+const LIPFINDER_URL = 'https://lip-finder.pulpoar.com/beymen-web';
 const MAX_LOG_ENTRIES = 50;
 const TEST_DELAY = 1000;
 

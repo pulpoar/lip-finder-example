@@ -59,6 +59,24 @@ This demo uses PulpoAR's iframe plugin integration approach for easy implementat
 
 ## Quick Start
 
+
+### Platform-Specific URLs
+
+Different platforms use different iframe URLs. Use the appropriate URL for your application:
+
+**For web applications:**
+```html
+<iframe src="https://lip-finder.pulpoar.com/beymen-web"></iframe>
+```
+
+**For mobile applications:**
+```html
+<iframe src="https://lip-finder.pulpoar.com/beymen-app"></iframe>
+```
+
+```
+
+
 Add the following code to your HTML:
 
 ```html
@@ -74,7 +92,7 @@ Add the following code to your HTML:
   </head>
   <body>
     <iframe
-      src="https://lip-finder.pulpoar.com"
+      src="https://lip-finder.pulpoar.com/beymen-web"
       allow="camera *;"
     >
     </iframe>
@@ -92,7 +110,7 @@ Add the following code to your HTML:
 
 ### iframe Setup
 - **Permissions**: Camera access required with `allow="camera *;"`
-- **URL**: Uses `https://lip-finder.pulpoar.com` for LipFinder
+- **URL**: Uses `https://lip-finder.pulpoar.com/beymen-web` for LipFinder
 
 ### Working With SDK
 The SDK is a JavaScript library that allows you to communicate with PulpoAR plugins running in an iframe.
@@ -153,7 +171,7 @@ You can set the initial language of the LipFinder experience in two ways:
 
 1.  **URL Parameter (on initialization)**: Append the `?lang` query parameter to the iframe `src` URL. This is the simplest way to set the language when the iframe is first loaded.
     ```html
-    <iframe src="https://lip-finder.pulpoar.com?lang=tr"></iframe>
+    <iframe src="https://lip-finder.pulpoar.com/beymen-web?lang=tr"></iframe>
     ```
 
 2.  **`changeLanguage` Action (dynamically)**: Use the `changeLanguage` action to switch the language of the experience at any time after it has loaded and the `onReady` event has fired.
