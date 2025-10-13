@@ -1,5 +1,13 @@
 import Foundation
 
+public struct PulpoARProps {
+    public let events: Events
+
+    public init(events: Events) {
+        self.events = events
+    }
+}
+
 /// A struct used to send product update information to the LipFinder SDK.
 /// This corresponds to the `updateProducts` action.
 public struct ProductUpdate: Codable {
