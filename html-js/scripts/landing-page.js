@@ -192,10 +192,18 @@ class LipFinderModal {
         this.modal.classList.remove('open');
         document.body.style.overflow = '';
         
-        // Reset iframe (triggers unmount)
-        this.iframe.src = '';
-        console.log('✅ Iframe reset. App will unmount and reset.');
-        
+        // Reset the LipFinder app state via SDK action
+        // This is the recommended approach for modals where the iframe is not removed from the DOM
+        if (this.iframe.contentWindow) {
+            pulpoar.reset();
+            this.logEvent('ACTION: reset', { status: 'called' });
+        }
+
+        // Optional: Unload the iframe to save resources. 
+        // If you do this, the `reset()` action is not strictly necessary as
+        // the app will re-mount and reset automatically on next open.
+        // this.iframe.src = '';
+
         // Cleanup listeners
         this.cleanupInstanceListeners();
     }

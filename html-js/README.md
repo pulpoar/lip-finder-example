@@ -158,12 +158,20 @@ pulpoar.updateProducts([
 
 // Change the display language.
 pulpoar.changeLanguage('tr');
+
+// Reset the LipFinder experience to its initial state.
+pulpoar.reset();
 ```
 
 | Action                  | Parameters                                                              | Description                                                                                                |
 | ----------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `updateProducts`        | Array of `{ id: string, available?: boolean, price?: number, vtoAvailable?: boolean }`           | Updates product properties: availability status, pricing, and VTO availability. Only include products that need updates.   |
 | `changeLanguage`        | Language code as a `string` (e.g., "en", "tr")                          | Changes the UI language of the experience dynamically.                                                     |
+| `reset`                 | `undefined`                                                             | Resets the LipFinder experience to its initial state. Ideal for use with modals.           |
+
+**Note on Using the `reset` Action**
+
+The `reset()` action is particularly useful when the LipFinder experience is embedded in a container that persists in the DOM, such as a modal. To ensure a clean start for each user interaction, you can call `pulpoar.reset()` when the modal is opened or closed.
 
 ### Localization (Language Support)
 
